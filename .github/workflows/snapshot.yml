@@ -5,43 +5,43 @@ name: SNAPSHOT Build
 
 on:
   push:
-    branches: [ master ]
+    branches: [ master, testAction ]
 
 jobs:
-  macos:
-    if: "!contains(github.event.head_commit.message, 'cd skip')"
-    runs-on: macos-15
-
-    steps:
-      - uses: actions/checkout@v2
-        with:
-          submodules: recursive
-      - uses: actions/cache@v4
-        if: runner.os != 'macOS'
-        with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*') }}
-          restore-keys: |
-            ${{ runner.os }}-gradle-
-      - name: Setup Eclipse Temurin OpenJDK 17
-        uses: actions/setup-java@v2
-        with:
-          distribution: 'temurin'
-          java-version: 17
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
-      - name: Build macOS natives
-        run: |
-          /usr/bin/xcodebuild -version
-          ./gradlew fetchDependencies
-          ./gradlew jnigen jnigenBuildAllIOS jnigenBuildAllMacOsX
-      - name: Upload macOS/iOS natives
-        uses: actions/upload-artifact@v4.4.0
-        with:
-          name: macos-natives
-          path: build/jnigen/libs
+#  macos:
+#    if: "!contains(github.event.head_commit.message, 'cd skip')"
+#    runs-on: macos-15
+#
+#    steps:
+#      - uses: actions/checkout@v2
+#        with:
+#          submodules: recursive
+#      - uses: actions/cache@v4
+#        if: runner.os != 'macOS'
+#        with:
+#          path: |
+#            ~/.gradle/caches
+#            ~/.gradle/wrapper
+#          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*') }}
+#          restore-keys: |
+#            ${{ runner.os }}-gradle-
+#      - name: Setup Eclipse Temurin OpenJDK 17
+#        uses: actions/setup-java@v2
+#        with:
+#          distribution: 'temurin'
+#          java-version: 17
+#      - name: Grant execute permission for gradlew
+#        run: chmod +x gradlew
+#      - name: Build macOS natives
+#        run: |
+#          /usr/bin/xcodebuild -version
+#          ./gradlew fetchDependencies
+#          ./gradlew jnigen jnigenBuildAllIOS jnigenBuildAllMacOsX
+#      - name: Upload macOS/iOS natives
+#        uses: actions/upload-artifact@v4.4.0
+#        with:
+#          name: macos-natives
+#          path: build/jnigen/libs
 
   linux:
     if: "!contains(github.event.head_commit.message, 'cd skip')"
