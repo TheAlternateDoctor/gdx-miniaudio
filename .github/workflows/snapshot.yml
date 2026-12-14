@@ -45,7 +45,7 @@ jobs:
 
   linux:
     if: "!contains(github.event.head_commit.message, 'cd skip')"
-    needs: macos
+#    needs: macos
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v2
