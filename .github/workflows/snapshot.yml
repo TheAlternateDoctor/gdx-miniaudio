@@ -74,11 +74,11 @@ jobs:
           sudo apt-get -yq install gcc-aarch64-linux-gnu g++-aarch64-linux-gnu binutils-aarch64-linux-gnu
           sudo apt-get -yq install gcc-arm-linux-gnueabihf g++-arm-linux-gnueabihf binutils-arm-linux-gnueabihf
           sudo apt-get -yq install gcc-riscv64-linux-gnu g++-riscv64-linux-gnu libc6-dev-riscv64-cross
-      - name: Download macOS/iOS natives
-        uses: actions/download-artifact@v4.1.8
-        with:
-          name: macos-natives
-          path: build/jnigen/libs
+#      - name: Download macOS/iOS natives
+#        uses: actions/download-artifact@v4.1.8
+#        with:
+#          name: macos-natives
+#          path: build/jnigen/libs
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
       - name: Download Android NDK
@@ -91,11 +91,11 @@ jobs:
         run: |
           ./gradlew fetchDependencies
           ./gradlew jnigen jnigenBuildAllLinux jnigenBuildAllWindows jnigenBuildAllAndroid
-      - name: Publish SNAPSHOT artifacts
-        env:
-          NEXUS_USERNAME: ${{ secrets.NEXUS_USERNAME }}
-          NEXUS_PASSWORD: ${{ secrets.NEXUS_PASSWORD }}
-        run: ./gradlew publish -PSNAPSHOT=true
+#      - name: Publish SNAPSHOT artifacts
+#        env:
+#          NEXUS_USERNAME: ${{ secrets.NEXUS_USERNAME }}
+#          NEXUS_PASSWORD: ${{ secrets.NEXUS_PASSWORD }}
+#        run: ./gradlew publish -PSNAPSHOT=true
       - name: Upload all output libs
         uses: actions/upload-artifact@v4.4.0
         with:
